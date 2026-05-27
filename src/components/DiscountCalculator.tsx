@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { calculateDiscount, reverseDiscount, stackedDiscount } from "@/lib/diskaun";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const RM = (n: number) =>
   `RM ${n.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -17,7 +18,7 @@ export default function DiscountCalculator() {
   const [qty, setQty] = useState(1);
   const [addSST, setAddSST] = useState(false);
   const [addSvc, setAddSvc] = useState(false);
-  const [lang, setLang] = useState<"bm" | "en">("bm");
+  const { lang } = useLanguage();
 
   const normalResult = useMemo(
     () => calculateDiscount(price, disc1, qty, addSST),
@@ -71,16 +72,6 @@ export default function DiscountCalculator() {
           <div className="animate-in text-center space-y-2 pt-4">
             <h1 className="text-3xl font-black text-white drop-shadow-lg">{s.title}</h1>
             <p className="text-white/60 text-sm">{s.subtitle}</p>
-            <div className="flex justify-center mt-3">
-              <div className="flex gap-1 bg-white/10 rounded-lg p-0.5">
-                {(["bm","en"] as const).map(l => (
-                  <button key={l} onClick={() => setLang(l)}
-                    className={`text-xs px-3 py-1.5 rounded-md font-semibold transition-colors ${lang === l ? "bg-yellow-500 text-black" : "text-white/60 hover:text-white"}`}>
-                    {l === "bm" ? "BM" : "EN"}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Mode tabs */}
