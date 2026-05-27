@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Script from "next/script";
+import Link from "next/link";
+export const metadata: Metadata = {
+  metadataBase: new URL("https://diskaun.themalaysianinfo.online"),
+  title: { default: "Kalkulator Diskaun & SST", template: "%s — Kalkulator Diskaun & SST" },
+  description: "Kalkulator Diskaun & SST — percuma, mudah dan tepat untuk pengguna Malaysia.",
+  keywords: ["kalkulator diskaun","discount calculator malaysia","harga selepas diskaun","kira diskaun sst"],
+  icons: { icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>" },
+  openGraph: { type: "website", locale: "ms_MY" },
+};
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ms">
+      <head><Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7019273666606982" crossOrigin="anonymous" strategy="afterInteractive" /></head>
+      <body className="min-h-screen flex flex-col">
+        <nav className="sticky top-0 z-50 bg-black/70 backdrop-blur border-b border-white/10 shadow-sm">
+          <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2 font-bold text-white text-lg">
+              <span className="text-2xl">🛍️</span>
+              <div><div className="leading-none">Kalkulator Diskaun &</div><div className="text-[10px] text-white/40 font-normal leading-none">Discount Calculator Malaysia</div></div>
+            </Link>
+          </div>
+        </nav>
+        <main className="flex-1">{children}</main>
+        <footer className="border-t border-white/10 bg-black/60 py-6 text-center text-xs text-white/30">
+          <p>© {new Date().getFullYear()} Kalkulator Diskaun & SST · Untuk rujukan sahaja</p>
+        </footer>
+      </body>
+    </html>
+  );
+}
